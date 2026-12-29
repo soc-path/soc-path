@@ -124,7 +124,7 @@ bdi{unicode-bidi:isolate}
 /* progress */
 .pbar{height:8px;border-radius:99px;background:var(--sand);overflow:hidden;margin-top:10px}
 .pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#18b3a4);transition:width .4s}
-.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--sand);color:var(--ink-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:999px;background:var(--sand);color:var(--ink-2);white-space:nowrap}
 
 /* auth */
 .auth{max-width:430px;margin:56px auto 80px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:var(--shadow)}
@@ -169,6 +169,9 @@ footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   .top-in{gap:10px}
   .brand span{display:none}
   .lesson-body{padding:18px}
+  .rank{flex-wrap:wrap;row-gap:2px}
+  .rank .small.muted{flex-basis:100%;order:3;text-align:right}
+  .rank .pill{flex:none}
 }
 </style>
 </head>
