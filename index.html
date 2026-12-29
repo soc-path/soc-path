@@ -275,6 +275,20 @@ p{margin:0}
   .foot{margin-top:48px}
 }
 
+/* phone lesson navigator */
+.ldrawer{display:none}
+@media (max-width:1000px){
+  .ldrawer{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r-md);margin-bottom:14px;overflow:hidden}
+  .ldrawer>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer}
+  .ldrawer>summary::-webkit-details-marker{display:none}
+  .ld-t{font-size:14.5px;font-weight:600}
+  .ld-s{font-size:12.5px;color:var(--ink-2)}
+  .ld-n{margin-inline-start:auto;font-size:12px;color:var(--teal);background:var(--teal-soft);padding:3px 9px;border-radius:999px}
+  .ldrawer[open]>summary{border-bottom:1px solid var(--line)}
+  .ld-body{max-height:56vh;overflow:auto;padding:8px 10px}
+  .learn>.rail{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -657,6 +671,14 @@ function viewLearn(){
   return `${topBar()}${notice()}
   <div class="wrap"><div class="learn">
     <main>
+      <details class="ldrawer">
+        <summary>
+          <span class="ld-t">قائمة الدروس</span>
+          <span class="ld-s">المرحلة ${active.s} · الدرس ${idx(active.id)+1} من ${LESSONS.length}</span>
+          <span class="ld-n num">${state.done.size} مكتمل</span>
+        </summary>
+        <div class="ld-body">${rail}</div>
+      </details>
       <div class="player-card">
         ${active.kind==="video" && active.video ? `<div class="player"><iframe src="https://www.youtube.com/embed/${active.video}?rel=0&modestbranding=1&playsinline=1" title="${esc(active.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
         : `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده لاب تفاعلي</p><a class="btn" style="margin-top:14px" href="${active.url||"#"}" target="_blank" rel="noopener">افتح المنصة في تاب جديد</a></div></div>`}
