@@ -405,7 +405,7 @@ let sb = null;
 try { if (window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY); } catch(e) { console.warn(e); }
 
 const state = { user:null, profile:null, done:new Set(), active:null, msg:null, loading:true };
-const bdi = (t="")=>String(t).replace(/[A-Za-z][A-Za-z0-9_+\-\.&:\/#]*(?: [A-Za-z][A-Za-z0-9_+\-\.&:\/#]*)*/g,"<bdi>$&</bdi>");
+const bdi = (t="")=>String(t).replace(/[A-Za-z][A-Za-z0-9_+\-\.&;:\/#]*(?: [A-Za-z0-9][A-Za-z0-9_+\-\.&;:\/#]*)*/g,"<bdi dir=\"ltr\">$&</bdi>");
 const esc = (s="")=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const totalMinutes = LESSONS.reduce((a,l)=>a+l.minutes,0);
 const doneMinutes = ()=>LESSONS.filter(l=>state.done.has(l.id)).reduce((a,l)=>a+l.minutes,0);
