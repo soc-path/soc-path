@@ -730,7 +730,7 @@ function viewLearn(){
       <div class="player-card">
         ${active.kind==="video" && active.video ? `<div class="player"><iframe src="https://www.youtube.com/embed/${active.video}?rel=0&modestbranding=1&playsinline=1" title="${esc(active.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
         : active.kind==="lab" && active.url ? `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده لاب تفاعلي</p><a class="btn" style="margin-top:14px" href="${active.url}" target="_blank" rel="noopener">افتح المنصة في تاب جديد</a></div></div>`
-        : `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده شغل بإيدك، مفيهوش فيديو</p><p style="font-size:13px;opacity:.6;margin-top:10px">المهمة ومعيار النجاح تحت</p></div></div>`}
+        : ``}
         <div class="lesson-body">
           <div class="crumb"><span>المرحلة ${active.s}</span><span>·</span><span class="num">الدرس ${idx(active.id)+1} من ${LESSONS.length}</span><span>·</span><span class="num">${active.minutes} دقيقة</span></div>
           <h2>${bdi(esc(active.title))}</h2>
