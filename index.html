@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مسار SOC | من الصفر لمحلل أمن سيبراني</title>
-<meta name="description" content="مسار تعليمي عربي كامل من الصفر إلى محلل SOC مستوى أول: دروس، تدريب عملي، تقدم محفوظ ورتبة تتغير مع كل ساعة.">
+<meta name="description" content="مسار تعليمي عربي كامل من الصفر لحد ما تشتغل تحقيقات SOC مستوى أول: دروس، تدريب عملي، تقدم محفوظ ورتبة بتتغير مع كل ساعة.">
 <meta name="theme-color" content="#0E5C52">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -307,30 +307,78 @@ const STAGES = [
 ];
 
 const LESSONS = [
- {id:1, s:1, title:"إيه اللي بيعمله محلل SOC فعلاً", kicker:"الشغلانة نفسها", kind:"video", video:"3sXdGj1017c", minutes:20,
-  summary:"قبل أي كورس: يوم المحلل الحقيقي أليرتات وتذاكر وشيفتات، مش أفلام.",
-  task:"اكتب ٦ سطور بالعربي: إيه اللي هتعمله في أول ساعة من شيفت مسائي، وإيه اللي هتعمله لما تشك في أليرت.",
-  check:"تقدر تشرح لحد مش تقني الفرق بين false positive و incident من غير ما تقرا من الورقة."},
- {id:2, s:1, title:"الشبكات من الأول للآخر", kicker:"Networking", kind:"video", video:"qiQR5rTSshw", minutes:240,
-  summary:"كورس شبكات كامل ٩ ساعات. متتفرجش عليه مرة واحدة، خده على ٦ جلسات.",
-  task:"ارسم على ورقة شبكة صغيرة: راوتر، سويتش، جهازين، DNS، فايروول. واكتب جنب كل سطر البورت اللي بيمشي عليه.",
-  check:"تجاوب: إيه الفرق بين TCP و UDP؟ وإيه اللي بيحصل بالظبط لما تكتب عنوان موقع في المتصفح؟"},
- {id:3, s:1, title:"لينكس في المتصفح", kicker:"Linux CLI", kind:"video", video:"rZsJieGi8os", minutes:120,
-  summary:"محلل SOC بيقضي نص يومه في تيرمنال. الكورس ده على Kali، والأوامر نفسها في أي لينكس.",
-  task:"على Killercoda (تيرمنال لينكس في المتصفح، مجاني) نفّذ: ls, cd, cat, grep, find, ps aux, ss -tulpn, chmod, whoami.",
-  check:"تقدر تلاقي ملف في مجلد متفرع وتقرا آخر ٢٠ سطر من لوج من غير ما تفتح واجهة."},
- {id:4, s:1, title:"ويندوز ولوج النظام", kicker:"Windows Event Logs", kind:"video", video:"OfTDtT11g2M", minutes:20,
-  summary:"أهم مصدر لوج في الشركات. من غير ما تحفظ أرقام، افهم شكل الحدث.",
-  task:"افتح Event Viewer على جهازك (مش محتاج جهاز وهمي) وروح Security، ولاقي حدث 4625 فاشل و4624 ناجح، واكتب الـLogon Type في كل واحد.",
-  check:"تشرح الفرق بين 4624 و4625 و4688 وتقول إيه اللي يخليك تشك في 4624."},
- {id:5, s:1, title:"TryHackMe: Pre Security", kicker:"مختبر تفاعلي · يفتح في تاب جديد", kind:"lab", url:"https://tryhackme.com/path/outline/presecurity", minutes:1140,
-  summary:"المسار الأول اللي بدأت فيه. ٧ وحدات و٣١ مختبر، حوالي ١٩ ساعة. المتصفح كافي.",
-  task:"خلّص المسار كله، وكل مصطلح جديد اكتبه في نوتة واحدة بالعربي وبالإنجليزي.",
-  check:"تعدّي اختبار المسار، وتشرح OSI و DNS في دقيقة واحدة لكل واحد."},
- {id:6, s:1, title:"Cisco NetAcad: مقدمة الأمن السيبراني", kicker:"منصة تفاعلية · يفتح في تاب جديد", kind:"lab", url:"https://www.netacad.com/courses/introduction-to-cybersecurity?courseLang=en-US", minutes:360,
-  summary:"كورس مجاني ٦ ساعات من سيسكو، بيديك اللغة الرسمية للمجال وشهادة إتمام.",
-  task:"خلّص الكورس وامتحاناته، وسجّل الشهادة في مكان واحد مع باقي شهاداتك.",
-  check:"عندك شهادة إتمام محفوظة، وتقدر تفرّق بين threat و vulnerability و risk بمثال من حياتك."},
+ {id:1, s:1, title:"إنت داخل تشتغل إيه بالظبط؟", kicker:"الشغلانة نفسها", kind:"video", video:"3sXdGj1017c", minutes:20,
+  summary:"قبل أي أداة: الـSOC فريق شغله يراقب، ويحقّق، ويحتوي، ويتعلم من اللي حصل. محلل L1 هو أول واحد بيبص في الأليرت، ومخرج شغله مش إحساس إن فيه حاجة غلط، مخرج شغله تذكرة مكتوبة فيها الدليل والقرار والخطوة اللي بعدها.",
+  points:[
+    "تفرّق بين شغل الـSOC الحقيقي (مراقبة، تحقيق، احتواء، رجوع) وبين صورة الهاكر في الأفلام.",
+    "تعرف مكانك في السلسلة: L1 مش هو اللي بيقفل الاختراق، هو اللي بيثبت إيه اللي حصل وبيوصّله للي أعلى منه.",
+    "تفهم إن التذكرة هي المنتج: إيه اللي حصل، والدليل، والقرار، واللي لسه مش معروف.",
+    "تبدأ من الدرس ده ملف تحقيقاتك، وكل درس بعده بيضيفله سطر أو دليل."
+  ],
+  note:"مفيش محلل شاطر بيقول \"أنا متأكد\" وهو مش متأكد. \"مش معايا دليل كفاية\" إجابة محترمة لو مكتوب جنبها إيه اللي ناقصك ومين المفروض يكمّله.",
+  task:"افتح ملف اسمه investigations.md. اكتب فيه ٦ سطور: أول ساعة في شيفت مسائي بتبدأ بإيه، ولما أليرت يطلع مش واضح بتعمل إيه بالترتيب، ومين بتبلّغه، وإيه اللي بتكتبه قبل ما تقفل الأليرت.",
+  check:"تشرح لحد مش تقني الفرق بين false positive و incident من غير ورقة، وتقول إيه اللي بيمنعك تقرر لوحدك إن ده incident.",
+  src:"Microsoft Learn، Establish a SecOps discipline؛ TryHackMe، SOC Level 1 (وصف دور L1). اتقرأوا ٣١ ديسمبر ٢٠٢٦."},
+ {id:2, s:1, title:"الشبكات اللي المحلل محتاجها", kicker:"Networking", kind:"video", video:"qiQR5rTSshw", minutes:240,
+  summary:"المحلل مش بيصمّم شبكة، هو بيقرا اتصال. المحتاج من الشبكات مش كورس كامل، هو مقدار يخليك تبص على سطر في لوج وتقول مين كلّم مين، على أنهي بورت، وهل ده طبيعي هنا. الفيديو ٩ ساعات، خده على ٦ جلسات.",
+  points:[
+    "تفرّق بين IP (الجهاز) والبورت (الخدمة جواه) والبروتوكول (طريقة الكلام).",
+    "تعرف الأرقام الشائعة: 22 و53 و80 و443 و3389، وتفهم إنها اتفاق شائع مش قانون.",
+    "تتبع رحلة اسم الموقع: الـrecursive resolver في الأول والـauthoritative في الآخر، والكاش اللي بيقصّر الطريق.",
+    "تقرا اتصال واحد في لوج وتقول إيه اللي محتاج تعرفه قبل ما تحكم عليه."
+  ],
+  note:"بورت 443 مش معناه إن الاتصال آمن ولا إنه نظيف. الرقم بيقولك الخدمة المتوقعة، والحكم بييجي من السياق: مين العميل، وإيه اللي طلبه، ووصل لإيه.",
+  task:"من غير أي تثبيت: افتح صفحة Cloudflare عن DNS واقرا ترتيب الاستعلام. اكتب ٦ سطور: إيه اللي بيحصل لما تكتب دومين في المتصفح من أول الـresolver لحد السيرفر، وفين ممكن الكاش يخلي الإجابة قديمة، وامتى ده يهم محلل.",
+  check:"تجاوب على تلاتة: إيه الفرق بين IP والبورت؟ وإيه اللي بيميز الـauthoritative عن الـrecursive؟ ولو شفت اتصال خارج على 443، إيه اللي محتاج تعرفه قبل ما تحكم عليه؟",
+  src:"Cloudflare Learning، What is a computer port? وWhat is DNS؟ (اتقرأوا ٣١ ديسمبر ٢٠٢٦)."},
+ {id:3, s:1, title:"Linux Terminal للمحلل", kicker:"Linux CLI", kind:"video", video:"rZsJieGi8os", minutes:120,
+  summary:"مش هتثبت لينكس ولا هتعمل dual boot. هتشتغل في تيرمنال جوه المتصفح، وتتعلم الأوامر اللي بتعمل بيها معظم شغل قراءة اللوجز: تفلتر، وتاخد الآخر، وتوصّل الأوامر ببعض.",
+  points:[
+    "grep بيفلتر السطور، وtail بياخد آخر جزء من الملف، و| بيوصّل مخرج أمر لمدخل اللي بعده.",
+    "> بيكتب في ملف، و2> بياخد الأخطاء لوحدها، وده الفرق بين stdout وstderr.",
+    "الأمر بيرجع exit status: صفر معناه نجح، وأي رقم تاني معناه حصلت مشكلة.",
+    "grep بيرجع 1 لما مفيش تطابق، وده مش خطأ في الأمر، ده إجابة."
+  ],
+  note:"grep مش بيدور جوه الملفات إلا لو قلتله -r، و\"مفيش نتيجة\" مش معناها \"مفيش مشكلة\"؛ ممكن تكون دورت في المكان الغلط أو بالحروف الغلط.",
+  task:"على Killercoda (تيرمنال لينكس في المتصفح، مجاني): اعمل ملف فيه ٢٠ سطر فيها كلمة failed في بعضها، وطلّع آخر ٥ سطور فيها failed وحطهم في ملف تاني باستخدام grep وtail و>، وبعدها اطبع exit status للأمرين وقارن.",
+  check:"تشرح الفرق بين stdout وstderr، وليه grep بيرجع 1 لما مفيش تطابق، وإيه اللي بيعمله 2> في آخر الأمر.",
+  src:"grep(1) وtail(1) من man7.org، وMIT Missing Semester، Shell Tools (اتقرأوا ٣١ ديسمبر ٢٠٢٦)."},
+ {id:4, s:1, title:"Windows: المستخدم والعملية واللوج", kicker:"Windows", kind:"video", video:"OfTDtT11g2M", minutes:20,
+  summary:"تلات أحداث هتشوفهم أكتر من أي حاجة: 4624 و4625 و4688. المهم فيهم مش الرقم، الحقول اللي حواليه، وإيه اللي الحدث بيثبته وإيه اللي لأ.",
+  points:[
+    "4624 دخول ناجح و4625 دخول فاشل، والـLogon Type بيفرق بين دخول تفاعلي ودخول شبكة ودخول خدمة.",
+    "4688 إنشاء عملية، والـcommand line فيه بيبقى فاضي افتراضيًا لحد ما تفعّل الـpolicy اللي بتسجله.",
+    "Sysmon بيسجل الـcommand line للأب والابن مع بعض، ومعاه hash للصورة، وشبكة اختياريًا.",
+    "غياب حدث مش دليل إن النشاط محصلش؛ ممكن يكون مش مسجّل أصلاً."
+  ],
+  note:"الحدث لوحده مش حكم. سلسلة 4625 ورا بعضها وبعدها 4624 على نفس الحساب إشارة قوية، بس ممكن تكون كلمة سر قديمة محفوظة على تليفون قديم. الحقول هي اللي بتفرق بين الاتنين.",
+  task:"افتح صفحة Microsoft Learn لحدث 4688 واقرا شرط تسجيل الـcommand line. اكتب ٥ سطور: إيه اللي هتشوفه في 4688 على سيرفر مفيهوش الـpolicy، وإيه اللي هتستخدمه بداله، وإزاي تعرف إن الحدث ناقص.",
+  check:"تشرح إيه اللي بيثبته 4624 وإيه اللي مش بيثبته، وليه 4688 ممكن ييجي من غير command line، وإيه اللي بتعمله لما تلاقيه فاضي.",
+  src:"Microsoft Learn، Event 4624 وEvent 4625 وEvent 4688، وصفحة Sysmon (اتقرأوا ٣١ ديسمبر ٢٠٢٦)."},
+ {id:5, s:1, title:"Windows وActive Directory من منظور SOC", kicker:"AD", kind:"task", video:null, minutes:45,
+  summary:"في الشركات الحساب مش على الجهاز، الحساب في الدومين. الفرق ده هو اللي بيخلي سؤال \"مين عمل كده\" ليه إجابة، وبيخلي دخول حساب إداري من جهاز غريب حدث يستحق تحقيق.",
+  points:[
+    "تفرّق بين local account وdomain account، وتعرف ليه الفرق ده بيغيّر شكل الأدلة.",
+    "تفهم إن الـDomain Controller بيحتفظ بالحسابات والسياسات، وكل DC عنده نسخة كاملة بتتزامن.",
+    "تفهم إن الـGroup والـPrivilege هما اللي بيحددوا المستخدم يقدر يعمل إيه، مش اسمه.",
+    "تربط دخول حساب إداري من جهاز غير معتاد بسؤال L1 الصح."
+  ],
+  note:"حدودك كـL1 واضحة: مش بتقفل حساب إداري ولا بتفصل جهاز. بتوثّق وبتصعّد. اللي بيتصرف من نفسه في دومين بيبوّظ دليل وبيخلق مشكلة أكبر.",
+  task:"اقرا صفحة Microsoft Learn عن AD DS. اكتب ٦ سطور: إيه اللي الـDC بيعمله، وإيه الفرق بين حساب محلي وحساب دومين، وليه دخول حساب إداري من جهاز مش بتاعه حدث يستحق تحقيق، وإيه أول حاجة هتجيبها كدليل.",
+  check:"تشرح الفرق بين local وdomain، وتقول ليه الـDC مهم للمحلل، وإمتى تصعّد بدل ما تتصرف.",
+  src:"Microsoft Learn، Active Directory Domain Services overview (اتقرأ ٣١ ديسمبر ٢٠٢٦)."},
+ {id:6, s:1, title:"أساسيات الأمن والهوية", kicker:"Identity", kind:"task", video:null, minutes:60,
+  summary:"Threat وVulnerability وRisk مش مترادفات، وAuthentication وAuthorization مش حاجة واحدة. الفروق دي هي لغة الأليرت اللي هتقراه كل يوم.",
+  points:[
+    "تفرّق بين threat وvulnerability وrisk، وتعرف إن الخطر هو اللي بيجمعهم مع بعض.",
+    "تعرف إن MFA عوامل مختلفة مش خطوتين من نفس النوع، وإن العوامل: حاجة تعرفها، حاجة تملكها، حاجة إنت هي.",
+    "تفرّق بين authentication (مين إنت) وauthorization (مسموح لك تعمل إيه) وleast privilege.",
+    "تفهم إن جزء كبير من أليرتات الشغل الحديث بييجي من الهوية السحابية: دخول من بلد غريبة، أو MFA اتحلّ، أو موافقة على تطبيق."
+  ],
+  note:"MFA بيقلل الخطر مش بيمنعه. الحساب بيتسرق من غير كلمة سر: token أو session اتخد، أو المستخدم نفسه وافق على الطلب. عشان كده \"فيه MFA\" مش إجابة في تحقيق.",
+  task:"اقرا تعريف NIST للـMFA. اكتب ٦ سطور: إيه العاملين، وإيه اللي MFA مش بيحميك منه، وإيه الفرق بين authentication وauthorization، ومثال أليرت هوية ممكن تشوفه في شيفت L1.",
+  check:"تشرح الفرق بين authentication وauthorization، وليه MFA مش ضمان كامل، وإيه الفرق بين vulnerability وrisk.",
+  src:"NIST CSRC Glossary، multi-factor authentication وvulnerability وrisk (اتقرأوا ٣١ ديسمبر ٢٠٢٦)."},
  {id:7, s:2, title:"Wireshark من الصفر", kicker:"Packet Analysis", kind:"video", video:"nWvscuxqais", minutes:60,
   summary:"أول مرة تشوف الباكتس بعينك. الفلتر هو ٩٠٪ من الشغل.",
   task:"حمّل ملف pcap تدريبي من cloudshark وطلّع منه: أكتر IP بيتكلم، وأكتر بورت، وأول طلب HTTP.",
@@ -400,7 +448,7 @@ const LESSONS = [
   task:"جهّز شيت بـ١٥ وظيفة L1 أو SOC intern مفتوحة، وقدّم على ٥ في الأسبوع.",
   check:"٥ تقديمات حقيقية في الأسبوع الأول، وكل واحدة ليها متابعة."},
  {id:24, s:5, title:"TryHackMe: SOC Level 1", kicker:"مختبر تفاعلي · يفتح في تاب جديد", kind:"lab", url:"https://tryhackme.com/path/outline/soclevel1", minutes:3930,
-  summary:"المسار الرسمي لـSOC L1: ١٤ وحدة و٦٥ مختبر، حوالي ٦٥ ساعة. ده اللي بيخليك جاهز فعلاً.",
+  summary:"المسار الرسمي لـSOC L1: ١٤ وحدة و٦٥ مختبر، حوالي ٦٥ ساعة. مرجع تتدرب عليه لو عايز تزيد، مش شرط للتخرج.",
   task:"خلّص المسار بالكامل، وخد شهادة الإتمام.",
   check:"تعدّي الـcapstone challenges، وتعرف تتعامل مع Splunk و Elastic في نفس التحقيق."}
 ];
@@ -410,7 +458,7 @@ const RANKS = [
   {name:"متعلم", at:10, note:"بدأت تفهم المجال"},
   {name:"متدرب", at:40, note:"الأساسيات بقت في إيدك"},
   {name:"محلل تحت التدريب", at:80, note:"بتقرا أليرتات"},
-  {name:"محلل SOC", at:130, note:"جاهز لانترفيو L1"},
+  {name:"محلل SOC", at:130, note:"معاك تحقيق كامل تعرضه"},
   {name:"محلل SOC أول", at:200, note:"خبرة سنة+"},
   {name:"خبير", at:260, note:"تخصص"}
 ];
@@ -681,7 +729,8 @@ function viewLearn(){
       </details>
       <div class="player-card">
         ${active.kind==="video" && active.video ? `<div class="player"><iframe src="https://www.youtube.com/embed/${active.video}?rel=0&modestbranding=1&playsinline=1" title="${esc(active.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
-        : `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده لاب تفاعلي</p><a class="btn" style="margin-top:14px" href="${active.url||"#"}" target="_blank" rel="noopener">افتح المنصة في تاب جديد</a></div></div>`}
+        : active.kind==="lab" && active.url ? `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده لاب تفاعلي</p><a class="btn" style="margin-top:14px" href="${active.url}" target="_blank" rel="noopener">افتح المنصة في تاب جديد</a></div></div>`
+        : `<div class="player" style="display:grid;place-items:center;color:#fff"><div style="text-align:center;padding:30px"><p style="font-size:15px;opacity:.8">الدرس ده شغل بإيدك، مفيهوش فيديو</p><p style="font-size:13px;opacity:.6;margin-top:10px">المهمة ومعيار النجاح تحت</p></div></div>`}
         <div class="lesson-body">
           <div class="crumb"><span>المرحلة ${active.s}</span><span>·</span><span class="num">الدرس ${idx(active.id)+1} من ${LESSONS.length}</span><span>·</span><span class="num">${active.minutes} دقيقة</span></div>
           <h2>${bdi(esc(active.title))}</h2>
@@ -690,6 +739,9 @@ function viewLearn(){
             <div class="box"><h5>المهمة</h5><p>${bdi(esc(active.task))}</p></div>
             <div class="box"><h5>معيار النجاح</h5><p>${bdi(esc(active.check))}</p></div>
           </div>
+          ${Array.isArray(active.points)&&active.points.length?`<div class="box" style="grid-column:1/-1;margin-top:14px"><h5>لما تخلص الدرس ده</h5><ul style="margin:0;padding-inline-start:20px;font-size:15px;line-height:1.95">${active.points.map(p=>`<li style="margin-bottom:7px">${bdi(esc(p))}</li>`).join("")}</ul></div>`:""}
+          ${active.note?`<div class="box" style="margin-top:14px"><h5>خلّي بالك</h5><p>${bdi(esc(active.note))}</p></div>`:""}
+          ${active.src?`<p class="small muted" style="margin-top:16px;line-height:1.8">المصدر: ${bdi(esc(active.src))}</p>`:""}
           <div class="lesson-actions">
             ${state.done.has(active.id)
               ? `<button class="btn" data-act="undo" data-id="${active.id}">إلغاء الإتمام</button><span class="done-pill">خلصت ✓</span>`
